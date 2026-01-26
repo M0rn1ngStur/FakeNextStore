@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   try {
-    const products = await fetch(`${process.env.API_URL}/products`)
+    const products = await fetch(`${process.env.API_URL}/products`, {next: { revalidate: 3600 }})
       .then((res) => res.json())
 
     // Extract unique categories from products
