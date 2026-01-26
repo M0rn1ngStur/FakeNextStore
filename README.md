@@ -3,6 +3,7 @@
 First:
 
 npm install
+
 Add .env file with relevent API_URL variable
 
 To start application:
