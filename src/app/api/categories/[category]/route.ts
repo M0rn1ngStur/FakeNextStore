@@ -7,7 +7,7 @@ export async function GET(
   try {
     const { category } = await params
     const products = await fetch(`${process.env.API_URL}/products`)
-      .then((res) => res.json());
+      .then((res) => res.json())
 
     // Extract unique categories from products
     const filteredProducts = products.filter((p: any) => p.category.toLowerCase() === category.toLowerCase());

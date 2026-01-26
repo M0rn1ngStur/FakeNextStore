@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useCart } from '@/context/CartContext';
-import Basket from '@/public/basket.svg';
+import Basket from '@/assets/basket.svg';
 import { Nav, Logo, Links, NavLink, Badge } from './styles';
-import Loader from "../Loader";
 
 export default function Navbar() {
   const { cart, isLoading } = useCart();

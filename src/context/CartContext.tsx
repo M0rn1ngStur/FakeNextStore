@@ -1,8 +1,9 @@
 'use client';
+import { Product } from '@/api/productApi';
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 // Define the full product type based on your data
-export type Product = {
+export type CartProduct = {
   id: number;
   title: string;
   price: number;
@@ -14,8 +15,8 @@ export type Product = {
 };
 
 type CartContextType = {
-  cart: Product[];
-  addToCart: (product: any) => void;
+  cart: CartProduct[];
+  addToCart: (product: Product) => void;
   removeFromCart: (id: number) => void;
   updateQuantity: (id: number, amount: number) => void;
   cartTotal: number;
@@ -25,7 +26,7 @@ type CartContextType = {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<Product[]>([]);
+  const [cart, setCart] = useState<CartProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('cart', JSON.stringify(cart));
   }, [cart]);
 
-  const addToCart = (product: any) => {
+  const addToCart = (product: Product) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {
